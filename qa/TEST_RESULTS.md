@@ -1,6 +1,6 @@
 # Automatic test results
 
-Run: 2026-12-02T09:03:02.353Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
+Run: 2026-12-02T09:13:58.231Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
 
 **195 passed, 0 failed, 195 total** · pass rate 100.0%
 
@@ -215,7 +215,7 @@ Run: 2026-12-02T09:03:02.353Z · Node 26.13.1 · isolated copy (temporary data, 
 | T187 | Backups | Restore tool adds back lost sign-ups without touching the others | PASS |  |
 | T188 | GitHub Pages | Built page sends to the company Google Form (14 fields) and opens WhatsApp | PASS |  |
 | T189 | GitHub Pages | Security policy inside the page (exact script fingerprints, Google Form allowed, nothing else) | PASS |  |
-| T190 | GitHub Pages | All links work under /richmba-clarity/ (no root links left) | PASS |  |
+| T190 | GitHub Pages | Links match the address (own domain: from the root + CNAME file; github.io: under /richmba-clarity/) | PASS |  |
 | T191 | GitHub Pages | No server-only parts left (no /api/register, no form code) | PASS |  |
 | T192 | GitHub Pages | Pictures, videos, privacy and 404 pages are in docs/ | PASS |  |
 | T193 | Code | No third-party packages to patch (zero dependencies) | PASS |  |

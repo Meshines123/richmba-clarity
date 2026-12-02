@@ -6,7 +6,7 @@
   "whatsappCommunity": "https://chat.whatsapp.com/HlmrAYLHhQH99PDlmNXucP",
   "contactPhone": "+91 78128 44406",
   "instagram": "https://www.instagram.com/rich.mba/",
-  "siteUrl": "",
+  "siteUrl": "https://businessclarity.richmba.com",
   "metaPixelId": "",
   "showCountFrom": 50,
   "heroVideo": {
@@ -265,6 +265,6 @@
   },
   "githubPages": {
     "repoName": "richmba-clarity",
-    "customDomain": ""
+    "customDomain": "businessclarity.richmba.com"
   }
 }
