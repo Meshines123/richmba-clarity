@@ -488,9 +488,12 @@ h3 { letter-spacing: -.02em; }
   .js .vrow.right .vtrack { animation-direction: reverse; animation-duration: 66s; }
   .js .vrow:hover .vtrack, .js .vrow:active .vtrack, .js .vrow:focus-within .vtrack { animation-play-state: paused; }
   .js .marquee.rc-still ul, .js .vrow.rc-still .vtrack, .js .vrow.rc-still .story .play::after { animation-play-state: paused; }
+  .rc-scrolling *, .rc-scrolling *::before, .rc-scrolling *::after { animation-play-state: paused !important; }
   .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s var(--soft), transform 1s var(--ease); }
   .js .reveal:nth-child(2) { transition-delay: 80ms; } .js .reveal:nth-child(3) { transition-delay: 160ms; } .js .reveal:nth-child(4) { transition-delay: 240ms; }
   .js .reveal.in { opacity: 1; transform: none; }
+  /* laptops/PCs (mouse or trackpad): sections are simply there; the fade-in while scrolling made scrolling lag there */
+  @media (hover: hover) and (pointer: fine) { .js .reveal { opacity: 1; transform: none; transition: none; } }
   .js .done:not([hidden]) .tick { animation: pop .55s var(--ease) both; }
   .js .done:not([hidden]) > :not(.tick) { animation: lift .55s var(--soft) .12s both; }
 }

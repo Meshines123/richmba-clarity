@@ -71,9 +71,19 @@
     });
   }, { passive: true });
 
+  /* ---------- Smoother scrolling on slower laptops: the decorative moving parts (logo and video rows,
+                 rings, shine, live dot) hold still while the page is being scrolled and carry on right after. ---------- */
+  var root = d.documentElement, scrolling = false, scrollTimer = 0;
+  window.addEventListener('scroll', function () {
+    if (!scrolling) { scrolling = true; root.classList.add('rc-scrolling'); }
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () { scrolling = false; root.classList.remove('rc-scrolling'); }, 200);
+  }, { passive: true });
+
   /* ---------- Reveal on scroll ---------- */
   var reveals = d.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
+  var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; // laptop/PC: no fade-in
+  if ('IntersectionObserver' in window && !reduce && !finePointer) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
