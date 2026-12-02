@@ -1,0 +1,6 @@
+data/
+data-preview/
+dist/
+_old/
+qa/results.json
+*.tmp

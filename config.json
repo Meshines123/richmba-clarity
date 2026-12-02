@@ -1,0 +1,266 @@
+{
+  "eventName": "1 Day Business Clarity",
+  "eventStart": "",
+  "durationMinutes": 60,
+  "priceOld": "1,499",
+  "whatsappCommunity": "https://chat.whatsapp.com/HlmrAYLHhQH99PDlmNXucP",
+  "contactPhone": "+91 78128 44406",
+  "instagram": "https://www.instagram.com/rich.mba/",
+  "siteUrl": "",
+  "metaPixelId": "",
+  "showCountFrom": 50,
+  "heroVideo": {
+    "src": "/assets/media/rich-mba.mp4",
+    "poster": "/assets/media/photos/rich-mba-video-poster.webp"
+  },
+  "logos": [
+    {
+      "name": "DO365 Technologies",
+      "src": "/assets/media/logos/do365-technologies.webp",
+      "w": 479
+    },
+    {
+      "name": "R.K. Engineering Works",
+      "src": "/assets/media/logos/r-k-engineering-works.webp",
+      "w": 414
+    },
+    {
+      "name": "Kavin Hydraulic",
+      "src": "/assets/media/logos/kavin-hydraulic.webp",
+      "w": 502
+    },
+    {
+      "name": "Thermechtech Engineers",
+      "src": "/assets/media/logos/thermechtech-engineers.webp",
+      "w": 598
+    },
+    {
+      "name": "SKM Hydraulics",
+      "src": "/assets/media/logos/skm-hydraulics.webp",
+      "w": 282
+    },
+    {
+      "name": "Saroj Enterprises",
+      "src": "/assets/media/logos/saroj-enterprises.webp",
+      "w": 634
+    },
+    {
+      "name": "Jaygatwin Bright Metals",
+      "src": "/assets/media/logos/jaygatwin-bright-metals.webp",
+      "w": 361
+    },
+    {
+      "name": "Sri Anjaneya Tyres",
+      "src": "/assets/media/logos/sri-anjaneya-tyres.webp",
+      "w": 240
+    },
+    {
+      "name": "Sri Balaji Tyres",
+      "src": "/assets/media/logos/sri-balaji-tyres.webp",
+      "w": 593
+    },
+    {
+      "name": "No 1 Gas Line System",
+      "src": "/assets/media/logos/no-1-gas-line-system.webp",
+      "w": 404
+    },
+    {
+      "name": "SME Kitchen Equipments",
+      "src": "/assets/media/logos/sme-kitchen-equipments.webp",
+      "w": 146
+    },
+    {
+      "name": "Prabha & Company",
+      "src": "/assets/media/logos/prabha-company.webp",
+      "w": 513
+    },
+    {
+      "name": "GS Groups",
+      "src": "/assets/media/logos/gs-groups.webp",
+      "w": 156
+    },
+    {
+      "name": "Infomats Technologies",
+      "src": "/assets/media/logos/infomats-technologies.webp",
+      "w": 508
+    },
+    {
+      "name": "HM Precision Products",
+      "src": "/assets/media/logos/hm-precision-products.webp",
+      "w": 268
+    },
+    {
+      "name": "ThermiCraft Industries",
+      "src": "/assets/media/logos/thermicraft-industries.webp",
+      "w": 294
+    },
+    {
+      "name": "Bhagya Offset Printers",
+      "src": "/assets/media/logos/bhagya-offset-printers.webp",
+      "w": 456
+    },
+    {
+      "name": "GSA Export",
+      "src": "/assets/media/logos/gsa-export.webp",
+      "w": 169
+    },
+    {
+      "name": "National Wheel Alignment",
+      "src": "/assets/media/logos/national-wheel-alignment.webp",
+      "w": 522
+    },
+    {
+      "name": "New Smart World Technology",
+      "src": "/assets/media/logos/new-smart-world-technology.webp",
+      "w": 429
+    },
+    {
+      "name": "SAM Teknikz",
+      "src": "/assets/media/logos/sam-teknikz.webp",
+      "w": 338
+    },
+    {
+      "name": "Maaraj Home Decor",
+      "src": "/assets/media/logos/maaraj-home-decor.webp",
+      "w": 154
+    },
+    {
+      "name": "Hi-Tech CNC Automation",
+      "src": "/assets/media/logos/hi-tech-cnc-automation.webp",
+      "w": 455
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-05.mp4",
+      "thumb": "/assets/media/stories/story-05.webp",
+      "length": "0:42"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-06.mp4",
+      "thumb": "/assets/media/stories/story-06.webp",
+      "length": "0:35"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-09.mp4",
+      "thumb": "/assets/media/stories/story-09.webp",
+      "length": "0:40"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-10.mp4",
+      "thumb": "/assets/media/stories/story-10.webp",
+      "length": "0:39"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-03.mp4",
+      "thumb": "/assets/media/stories/story-03.webp",
+      "length": "0:37"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-08.mp4",
+      "thumb": "/assets/media/stories/story-08.webp",
+      "length": "0:29"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-01.mp4",
+      "thumb": "/assets/media/stories/story-01.webp",
+      "length": "0:41"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-04.mp4",
+      "thumb": "/assets/media/stories/story-04.webp",
+      "length": "0:39"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-07.mp4",
+      "thumb": "/assets/media/stories/story-07.webp",
+      "length": "0:44"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-11.mp4",
+      "thumb": "/assets/media/stories/story-11.webp",
+      "length": "0:40"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-12.mp4",
+      "thumb": "/assets/media/stories/story-12.webp",
+      "length": "0:35"
+    },
+    {
+      "name": "",
+      "business": "",
+      "video": "/assets/media/stories/story-13.mp4",
+      "thumb": "/assets/media/stories/story-13.webp",
+      "length": "0:32"
+    }
+  ],
+  "reviews": [],
+  "photos": [
+    {
+      "src": "/assets/media/photos/event-1.webp",
+      "alt": "A Rich MBA speaker presenting to business owners at round tables",
+      "w": 960,
+      "h": 472
+    },
+    {
+      "src": "/assets/media/photos/event-2.webp",
+      "alt": "Business owners learning together at a Rich MBA session",
+      "w": 1024,
+      "h": 576
+    },
+    {
+      "src": "/assets/media/photos/event-3.webp",
+      "alt": "Business owners networking at a Rich MBA event",
+      "w": 1024,
+      "h": 576
+    },
+    {
+      "src": "/assets/media/photos/event-4.webp",
+      "alt": "The Rich MBA batch together in the hall",
+      "w": 1024,
+      "h": 576
+    }
+  ],
+  "googleForm": {
+    "formResponse": "https://docs.google.com/forms/d/e/1FAIpQLSfEvXwalheUaZPvNUlWYyuwNGrbvvsqoFrRnBQgMFpJ8_ozRg/formResponse",
+    "fields": {
+      "id": "entry.943766953",
+      "registered": "entry.1600912685",
+      "event": "entry.1118399083",
+      "name": "entry.55879012",
+      "phone": "entry.1871085947",
+      "company": "entry.889590682",
+      "field": "entry.1641169013",
+      "teamSize": "entry.1190822196",
+      "turnover": "entry.1632773885",
+      "times": "entry.1075543832",
+      "utm_source": "entry.1251234399",
+      "utm_medium": "entry.640665737",
+      "utm_campaign": "entry.92303857",
+      "from_ad": "entry.1438564300"
+    },
+    "sheetLink": "https://docs.google.com/spreadsheets/d/1kFI-JYS8WW-CHbh4lhj6AMkvm_jo0HjsZTN0HMkk4xg/edit"
+  }
+}

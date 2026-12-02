@@ -1,0 +1,12 @@
+# Caddy: automatic HTTPS for the event page. Replace the domain, point its DNS A record to the server, then:
+#   sudo cp Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy
+event.richmba.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:4360
+	log {
+		output file /var/log/caddy/richmba-clarity.log {
+			roll_size 20mb
+			roll_keep 5
+		}
+	}
+}

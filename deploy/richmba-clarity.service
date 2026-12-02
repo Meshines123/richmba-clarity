@@ -1,0 +1,25 @@
+# systemd: keeps one copy of the site running and restarts it after a crash or reboot.
+#   sudo cp richmba-clarity.service /etc/systemd/system/ && sudo systemctl daemon-reload
+#   sudo systemctl enable --now richmba-clarity
+[Unit]
+Description=Rich MBA Business Clarity event page
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=richmba
+Group=richmba
+WorkingDirectory=/srv/richmba-clarity
+EnvironmentFile=/etc/richmba-clarity.env
+ExecStart=/usr/bin/node /srv/richmba-clarity/server.js
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/richmba-clarity/data
+
+[Install]
+WantedBy=multi-user.target
