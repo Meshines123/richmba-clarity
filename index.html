@@ -273,8 +273,13 @@
     <div class="done" id="done" hidden tabindex="-1">
       <div class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></div>
       <h3>Seat saved<span data-name></span>!</h3>
-      <p id="doneMsg" data-back="You're in. Join our WhatsApp community: the Zoom link is shared there before {{DAY_NAME}}, {{START_TIME}}.">Opening WhatsApp… If it did not open, tap below. The Zoom link is shared in the community before {{DAY_NAME}}, {{START_TIME}}.</p>
+      <p id="doneMsg" data-pc="Your seat is saved. Join our WhatsApp community: the Zoom link is shared there before {{DAY_NAME}}, {{START_TIME}}." data-back="You're in. Join our WhatsApp community: the Zoom link is shared there before {{DAY_NAME}}, {{START_TIME}}.">Opening WhatsApp… If it did not open, tap below. The Zoom link is shared in the community before {{DAY_NAME}}, {{START_TIME}}.</p>
+      <div class="wa-pc" id="waPc" hidden>
+        <img src="/assets/img/wa-qr.svg" srcset="/assets/img/wa-qr.svg 400w" sizes="184px" width="184" height="184" alt="QR code to join the Rich MBA WhatsApp community" loading="lazy" decoding="async">
+        <p><b>On a laptop?</b> Open your phone camera and scan this code to join the community on WhatsApp.</p>
+      </div>
       <a class="wa" href="#" id="wa" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Join the Community for Link</a>
+      <a class="wa-web" href="#" id="waWeb" target="_blank" rel="noopener" hidden>Open in WhatsApp Web</a>
       <button type="button" class="again" id="again">Register another number</button>
     </div>
   </div>

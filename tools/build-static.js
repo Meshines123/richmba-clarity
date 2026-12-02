@@ -117,6 +117,8 @@ const metaCsp = (html, extraConnect) => {
     for (const f of walk(path.join(OUT, 'assets'))) { if (!used.includes(path.basename(f))) { fs.rmSync(f); dropped++; } }
     if (dropped) console.log('Left out ' + dropped + ' unused files');
     for (const f of ['favicon.svg', 'og-image.jpg', 'robots.txt']) fs.copyFileSync(path.join(SITE, f), path.join(OUT, f));
+    const qr = path.join(SITE, 'assets/img/wa-qr.svg');
+    if (!fs.existsSync(qr) || !fs.readFileSync(qr, 'utf8').includes('<!-- ' + cfg.whatsappCommunity + ' -->')) console.warn('WARNING: the WhatsApp QR code is not for the current community link. Run: python tools/make-wa-qr.py, then build again.');
     fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
     if (domain) fs.writeFileSync(path.join(OUT, 'CNAME'), domain + '\n');
     const size = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);

@@ -445,6 +445,11 @@ h3 { letter-spacing: -.02em; }
 .done p { margin: 10px auto 20px; max-width: 32ch; color: #4a5373; font-size: 15.5px; }
 .wa { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; border-radius: 12px; background: var(--wa); color: #fff; font-size: 17px; font-weight: 700; text-decoration: none; box-shadow: 0 14px 28px -12px rgba(34, 179, 94, .8); }
 .wa svg { width: 24px; height: 24px; }
+/* laptop/PC: QR code to scan with the phone, plus a direct WhatsApp Web link */
+.wa-pc { margin: 0 auto 18px; }
+.wa-pc img { display: block; width: 184px; height: 184px; margin: 0 auto; padding: 8px; border: 1px solid #e3e7f0; border-radius: 12px; background: #fff; }
+.wa-pc p { margin: 12px auto 0; max-width: 30ch; font-size: 14.5px; }
+.wa-web { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 8px; color: #128c4a; font-size: 15px; font-weight: 700; text-decoration: underline; }
 .cal { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 8px; padding: 0 12px; color: var(--navy); font-size: 15px; font-weight: 700; text-decoration: none; }
 .cal svg { width: 18px; height: 18px; }
 .again { display: block; margin: 0 auto; min-height: 48px; padding: 0 12px; border: 0; background: none; color: #6b7390; font: 400 14px "Geist", system-ui, sans-serif; text-decoration: underline; cursor: pointer; }

@@ -289,16 +289,26 @@ return saved || {};
 })();
 function utm() { return Object.assign({}, TRACK); }
 var doneMsg = $('doneMsg'), openingText = doneMsg.textContent;
+var DESKTOP = !/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
 function showDone(data, fresh) {
 form.hidden = true; done.hidden = false;
 doneMsg.textContent = fresh ? openingText : doneMsg.getAttribute('data-back');
 done.querySelector('[data-name]').textContent = data.name ? ', ' + data.name : '';
 $('wa').href = data.whatsapp || '#';
+var code = /chat\.whatsapp\.com\/([\w-]+)/.exec(data.whatsapp || '');
+if (DESKTOP && code) {
+$('waPc').hidden = false;
+$('wa').target = '_blank';
+$('waWeb').href = 'https://web.whatsapp.com/accept?code=' + code[1];
+$('waWeb').hidden = false;
+doneMsg.textContent = doneMsg.getAttribute('data-pc');
+}
 dockRegistered(data);
 if (fresh) { panel.scrollTop = 0; setTimeout(function () { focusQuiet(done); }, 50); }
 }
 function goWhatsApp(link) {
 if (!link || !/^https:\/\/(chat\.whatsapp\.com|wa\.me)\//.test(link)) return;
+if (DESKTOP) return; // laptop/PC: the QR code and buttons are shown instead (see showDone)
 if (PIXEL && !window.fbq && boot) boot();
 setTimeout(function () { location.href = link; }, PIXEL ? 900 : 450);
 }
