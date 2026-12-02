@@ -75,7 +75,7 @@ const rebase = (html) => (BASE ? html
 const metaCsp = (html, extraConnect) => {
   const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => sha(m[1]));
   const csp = ["default-src 'self'", "script-src 'self' " + inline.join(' ') + ' https://connect.facebook.net', "style-src 'self'", "img-src 'self' data: https://www.facebook.com",
-    "font-src 'self'", "media-src 'self'", "connect-src 'self' https://www.facebook.com" + (extraConnect || ''), "frame-src https://www.youtube-nocookie.com https://drive.google.com",
+    "font-src 'self'", "media-src 'self'", "connect-src 'self' https://www.facebook.com https://connect.facebook.net" + (extraConnect || ''), "frame-src https://www.youtube-nocookie.com https://drive.google.com",
     "base-uri 'self'", "form-action 'self'", "object-src 'none'"].join('; ');
   return html.replace('<head>', '<head>\n<meta http-equiv="Content-Security-Policy" content="' + csp + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">');
 };
