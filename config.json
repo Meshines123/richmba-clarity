@@ -11,7 +11,8 @@
   "showCountFrom": 50,
   "heroVideo": {
     "src": "/assets/media/rich-mba.mp4",
-    "poster": "/assets/media/photos/rich-mba-video-poster.webp"
+    "poster": "/assets/media/photos/rich-mba-video-poster.webp",
+    "instagram": ""
   },
   "logos": [
     {
@@ -136,84 +137,96 @@
       "business": "",
       "video": "/assets/media/stories/story-05.mp4",
       "thumb": "/assets/media/stories/story-05.webp",
-      "length": "0:42"
+      "length": "0:42",
+      "instagram": "https://www.instagram.com/reel/DdBnB4Kn3v0/"
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-06.mp4",
       "thumb": "/assets/media/stories/story-06.webp",
-      "length": "0:35"
+      "length": "0:35",
+      "instagram": "https://www.instagram.com/reel/DdJdHXwO_Mx/"
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-09.mp4",
       "thumb": "/assets/media/stories/story-09.webp",
-      "length": "0:40"
+      "length": "0:40",
+      "instagram": "https://www.instagram.com/reel/DdJjLOZH4pw/"
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-10.mp4",
       "thumb": "/assets/media/stories/story-10.webp",
-      "length": "0:39"
+      "length": "0:39",
+      "instagram": "https://www.instagram.com/reel/DdjMzo9n6xl/"
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-03.mp4",
       "thumb": "/assets/media/stories/story-03.webp",
-      "length": "0:37"
+      "length": "0:37",
+      "instagram": "https://www.instagram.com/reel/DdBZTdRH1gJ/"
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-08.mp4",
       "thumb": "/assets/media/stories/story-08.webp",
-      "length": "0:29"
+      "length": "0:29",
+      "instagram": "https://www.instagram.com/reel/DdBLzQwOsRY/"
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-01.mp4",
       "thumb": "/assets/media/stories/story-01.webp",
-      "length": "0:41"
+      "length": "0:41",
+      "instagram": ""
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-04.mp4",
       "thumb": "/assets/media/stories/story-04.webp",
-      "length": "0:39"
+      "length": "0:39",
+      "instagram": "https://www.instagram.com/reel/DdDpqZmugRP/"
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-07.mp4",
       "thumb": "/assets/media/stories/story-07.webp",
-      "length": "0:44"
+      "length": "0:44",
+      "instagram": ""
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-11.mp4",
       "thumb": "/assets/media/stories/story-11.webp",
-      "length": "0:40"
+      "length": "0:40",
+      "instagram": "https://www.instagram.com/reel/Ddi8AaLOyMl/"
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-12.mp4",
       "thumb": "/assets/media/stories/story-12.webp",
-      "length": "0:35"
+      "length": "0:35",
+      "instagram": "https://www.instagram.com/reel/DdjDwYVn8au/"
     },
     {
       "name": "",
       "business": "",
       "video": "/assets/media/stories/story-13.mp4",
       "thumb": "/assets/media/stories/story-13.webp",
-      "length": "0:32"
+      "length": "0:32",
+      "instagram": "https://www.instagram.com/reel/DdA3OcCOYDX/"
     }
   ],
   "reviews": [],

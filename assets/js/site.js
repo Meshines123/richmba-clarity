@@ -144,7 +144,7 @@
     d.addEventListener('visibilitychange', function () { if (d.hidden) clearTimeout(timer); else schedule(); });
   })();
 
-  /* ---------- Hero video: plays silently while on screen; "Tap for sound" restarts it with sound.
+  /* ---------- Hero video: plays silently while on screen; a tap opens it on Instagram (data-ig).
                  On Data Saver, slow 2G or "reduce motion" it waits for a tap instead. ---------- */
   var hv = $('hv'), hvp = $('hvplay'), hvs = $('hvsound');
   if (hv && hvp && hvs) {
@@ -159,7 +159,14 @@
       var p = hv.play();
       if (p && p.catch) p.catch(function (err) { if (!err || err.name !== 'AbortError') tapToPlay(); });
     };
+    var ig = hv.getAttribute('data-ig');
     var soundOn = function () {
+      if (ig) { // owner's choice: the video opens on Instagram
+        track('WatchVideo', null, null, true);
+        var w = window.open(ig, '_blank', 'noopener');
+        if (!w) location.href = ig;
+        return;
+      }
       withSound = true;
       hv.muted = false; hv.loop = false; hv.controls = true;
       try { hv.currentTime = 0; } catch (x) { /* not loaded yet */ }
@@ -170,6 +177,7 @@
     };
     hvp.addEventListener('click', soundOn);
     hvs.addEventListener('click', soundOn);
+    if (ig) { hv.style.cursor = 'pointer'; hv.addEventListener('click', soundOn); }
     hv.addEventListener('ended', function () { // back to the silent preview
       withSound = false; hv.controls = false; card.classList.remove('playing');
       if (autoOk) { hvs.hidden = false; card.classList.add('live'); playMuted(); } else tapToPlay();
