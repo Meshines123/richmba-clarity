@@ -86,8 +86,8 @@ const metaCsp = (html, extraConnect) => {
   const child = spawn(process.execPath, [path.join(SITE, 'server.js'), '--data-dir=' + tmp], { env: Object.assign({}, process.env, { PORT: String(port), SITE_CACHE: '', TRUST_PROXY: '', RC_TEST_MODE: '' }), stdio: 'ignore' });
   try {
     for (let i = 0; i < 80; i++) { try { await get(port, '/healthz'); break; } catch (e) { await new Promise((r) => setTimeout(r, 100)); } }
-    const home = await get(port, '/'); const privacy = await get(port, '/privacy'); const missing = await get(port, '/this-page-does-not-exist');
-    if (home.status !== 200 || privacy.status !== 200) throw new Error('could not render the pages');
+    const home = await get(port, '/'); const privacy = await get(port, '/privacy'); const join = await get(port, '/join'); const missing = await get(port, '/this-page-does-not-exist');
+    if (home.status !== 200 || privacy.status !== 200 || join.status !== 200) throw new Error('could not render the pages');
 
     let html = home.body
       .replace(/ nonce="[^"]*"/g, '')
@@ -104,6 +104,7 @@ const metaCsp = (html, extraConnect) => {
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(path.join(OUT, 'index.html'), html);
     fs.writeFileSync(path.join(OUT, 'privacy.html'), metaCsp(minHtml(rebase(privacy.body))));
+    fs.writeFileSync(path.join(OUT, 'join.html'), metaCsp(minHtml(rebase(join.body)))); // /join: WhatsApp group page for the Meta instant form
     fs.writeFileSync(path.join(OUT, '404.html'), metaCsp(minHtml(rebase(missing.body))));
     copyDir(path.join(SITE, 'assets'), path.join(OUT, 'assets'));
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
@@ -112,7 +113,7 @@ const metaCsp = (html, extraConnect) => {
       else if (f.endsWith('.js')) fs.writeFileSync(f, minJs(fs.readFileSync(f, 'utf8')));
     }
     // leave out files no page uses (admin styles/scripts, spare logo files, unused small photo copies)
-    const used = ['index.html', 'privacy.html', '404.html', 'assets/css/site.css', 'assets/js/site.js'].map((p) => fs.readFileSync(path.join(OUT, p), 'utf8')).join('\n');
+    const used = ['index.html', 'privacy.html', 'join.html', '404.html', 'assets/css/site.css', 'assets/js/site.js'].map((p) => fs.readFileSync(path.join(OUT, p), 'utf8')).join('\n');
     let dropped = 0;
     for (const f of walk(path.join(OUT, 'assets'))) { if (!used.includes(path.basename(f))) { fs.rmSync(f); dropped++; } }
     if (dropped) console.log('Left out ' + dropped + ' unused files');

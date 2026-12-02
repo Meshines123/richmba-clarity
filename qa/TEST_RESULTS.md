@@ -1,8 +1,8 @@
 # Automatic test results
 
-Run: 2026-12-02T16:14:10.188Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
+Run: 2026-12-02T17:11:10.742Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
 
-**195 passed, 0 failed, 195 total** · pass rate 100.0%
+**196 passed, 0 failed, 196 total** · pass rate 100.0%
 
 | Area | Passed | Failed |
 |---|---|---|
@@ -21,6 +21,7 @@ Run: 2026-12-02T16:14:10.188Z · Node 26.13.1 · isolated copy (temporary data, 
 | Event date | 6 | 0 |
 | Tracking | 6 | 0 |
 | Privacy | 1 | 0 |
+| WhatsApp | 1 | 0 |
 | Backups | 2 | 0 |
 | GitHub Pages | 5 | 0 |
 
@@ -211,13 +212,14 @@ Run: 2026-12-02T16:14:10.188Z · Node 26.13.1 · isolated copy (temporary data, 
 | T183 | Tracking | A second sign-up without ad details keeps the first ad details | PASS |  |
 | T184 | Tracking | Server tells the page when a sign-up is new, so the Meta "Lead" is sent once | PASS |  |
 | T185 | Privacy | Privacy notice page works and is linked under the form and in the footer | PASS |  |
-| T186 | Backups | A daily backup of all sign-ups is made (data/backups, private) | PASS |  |
-| T187 | Backups | Restore tool adds back lost sign-ups without touching the others | PASS |  |
-| T188 | GitHub Pages | Built page sends to the company Google Form (14 fields) and opens WhatsApp | PASS |  |
-| T189 | GitHub Pages | Security policy inside the page (exact script fingerprints, Google Form allowed, nothing else) | PASS |  |
-| T190 | GitHub Pages | Links match the address (own domain: from the root + CNAME file; github.io: under /richmba-clarity/) | PASS |  |
-| T191 | GitHub Pages | No server-only parts left (no /api/register, no form code) | PASS |  |
-| T192 | GitHub Pages | Pictures, videos, privacy and 404 pages are in docs/ | PASS |  |
-| T193 | Code | No third-party packages to patch (zero dependencies) | PASS |  |
-| T194 | Code | No secrets inside public files (assets) | PASS |  |
-| T195 | Code | Node.js version is a supported one (18+) | PASS |  |
+| T186 | WhatsApp | Join page (/join) for the Meta instant form: WhatsApp group button + QR, not indexed, no script | PASS |  |
+| T187 | Backups | A daily backup of all sign-ups is made (data/backups, private) | PASS |  |
+| T188 | Backups | Restore tool adds back lost sign-ups without touching the others | PASS |  |
+| T189 | GitHub Pages | Built page sends to the company Google Form (14 fields) and opens WhatsApp | PASS |  |
+| T190 | GitHub Pages | Security policy inside the page (exact script fingerprints, Google Form allowed, nothing else) | PASS |  |
+| T191 | GitHub Pages | Links match the address (own domain: from the root + CNAME file; github.io: under /richmba-clarity/) | PASS |  |
+| T192 | GitHub Pages | No server-only parts left (no /api/register, no form code) | PASS |  |
+| T193 | GitHub Pages | Pictures, videos, privacy, join and 404 pages are in docs/ | PASS |  |
+| T194 | Code | No third-party packages to patch (zero dependencies) | PASS |  |
+| T195 | Code | No secrets inside public files (assets) | PASS |  |
+| T196 | Code | Node.js version is a supported one (18+) | PASS |  |

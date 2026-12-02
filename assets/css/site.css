@@ -537,6 +537,14 @@ h3 { letter-spacing: -.02em; }
 .legal p, .legal li { color: var(--sub); font-size: 15.5px; }
 .legal a { color: var(--gold); display: inline-flex; align-items: center; min-height: 48px; }
 
+/* WhatsApp group page (/join, the Meta instant form's thank-you button links here) */
+.join main { max-width: 420px; padding-top: 48px; text-align: center; }
+.join .tick { background: rgba(34, 179, 94, .14); }
+.join h1 { font-size: 26px; line-height: 1.25; }
+.join .wa { display: flex; color: #fff; margin: 22px 0 18px; }
+.join .wa-pc { display: none; }
+@media (min-width: 720px) and (hover: hover) { .join .wa-pc { display: block; } }
+
 /* ---------- Tablet and laptop / PC (phone layout above is unchanged) ---------- */
 @media (min-width: 760px) {
   :root { --col: 760px; }

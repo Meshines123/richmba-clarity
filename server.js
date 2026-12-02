@@ -31,7 +31,7 @@ const zlib = require('zlib');
 const { pipeline } = require('stream');
 const crypto = require('crypto');
 
-const VERSION = '3.8.1'; // bump after any CSS/JS change so phones fetch the new files
+const VERSION = '3.8.2'; // bump after any CSS/JS change so phones fetch the new files
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || process.env.SITE_PORT) || 4360;
 const argDir = (process.argv.find((a) => a.startsWith('--data-dir=')) || '').slice(11);
@@ -629,6 +629,21 @@ function privacyPage() {
     '<h2>Your choice</h2><p>To see, correct or remove your details, or to stop messages, contact us on WhatsApp or call ' + esc(cfg.contactPhone || '') + '. You can also leave the WhatsApp community at any time.</p></main></body></html>';
 }
 
+// "Join the WhatsApp group" page (/join). The thank-you button of the Meta instant form links here,
+// because Meta does not allow chat.whatsapp.com links inside instant forms. No script, no form, not indexed.
+function joinPage() {
+  const cfg = config();
+  const link = /^https:\/\/(chat\.whatsapp\.com|wa\.me)\//.test(String(cfg.whatsappCommunity || '')) ? cfg.whatsappCommunity : '/';
+  return '<!doctype html><html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+    '<title>Join the WhatsApp group · Rich MBA Business Clarity</title><link rel="stylesheet" href="/assets/css/site.css?v=' + VERSION + '"></head>' +
+    '<body class="legal join"><main><div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+    '<h1>நன்றி! உங்க seat confirm ஆயிடுச்சு</h1>' +
+    '<p>1 Day Business Clarity · Friday, 7:00 PM IST · Live on Zoom. Zoom link-ஐயும் session videos-ஐயும் நம்ம WhatsApp group-ல தான் share பண்ணுவோம்.</p>' +
+    '<a class="wa" href="' + esc(link) + '" rel="noopener">Join WhatsApp Group</a>' +
+    '<div class="wa-pc"><img src="/assets/img/wa-qr.svg" width="184" height="184" alt="QR code to join the Rich MBA WhatsApp group"><p>On a laptop? Scan this with your phone.</p></div>' +
+    '<p><a href="/">← Business Clarity event page</a></p></main></body></html>';
+}
+
 // Plain page for visitors whose page script did not load (the form then posts normally).
 function noScriptPage(req, res, status, msg) {
   return reply(req, res, status, '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
@@ -708,6 +723,7 @@ async function handle(req, res) {
 
   if (p === '/api/event') return json(req, res, 200, (() => { const ev = currentEvent(); return { key: ev.key, start: new Date(ev.start).toISOString(), end: new Date(ev.end).toISOString(), label: ev.label, time: ev.timeLabel }; })());
   if (p === '/privacy' && (method === 'GET' || method === 'HEAD')) return reply(req, res, 200, privacyPage(), TYPES['.html'], { 'Cache-Control': 'no-cache', 'Content-Security-Policy': csp('') });
+  if (p === '/join' && (method === 'GET' || method === 'HEAD')) return reply(req, res, 200, joinPage(), TYPES['.html'], { 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex', 'Content-Security-Policy': csp('') });
   if (p === '/healthz') return reply(req, res, 200, 'ok', TYPES['.txt'], { 'Cache-Control': 'no-store' });
 
   // admin
