@@ -103,6 +103,12 @@
   }
   tick();
 
+  /* ---------- Moving rows (logos, member videos) stop while off screen: smoother scrolling ---------- */
+  if ('IntersectionObserver' in window) {
+    var mio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('rc-still', !e.isIntersecting); }); }, { rootMargin: '100px 0px' });
+    [].forEach.call(d.querySelectorAll('.marquee, .vrow'), function (el) { mio.observe(el); });
+  }
+
   /* ---------- Hero background: real Rich MBA event photos, slow zoom + cross-fade.
                  Extra photos load after the page is ready; pauses when off screen. ---------- */
   (function slides() {

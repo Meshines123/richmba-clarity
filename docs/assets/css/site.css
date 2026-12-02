@@ -58,7 +58,7 @@ em {
 
 /* One phone-width column (also on computers) */
 .app { position: relative; max-width: var(--col); margin: 0 auto; min-height: 100dvh; background: radial-gradient(120% 40% at 100% 38%, rgba(51, 102, 255, .12), rgba(51, 102, 255, 0) 70%), radial-gradient(120% 40% at 0% 70%, rgba(246, 196, 83, .07), rgba(246, 196, 83, 0) 70%), var(--bg); padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
-@media (min-width: 560px) { .app { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 120px rgba(0, 0, 0, .55); } }
+@media (min-width: 560px) { .app { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); } }
 
 /* ---------- Urgency bar (first line) ---------- */
 .topbar {
@@ -211,9 +211,12 @@ em {
 .logos { padding: 36px 0 38px; background: #000f2e; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .logos .kicker { margin-bottom: 22px; }
 /* every logo sits in the same size white card, evenly spaced */
-.marquee { overflow: hidden; padding: 6px 0 12px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee { position: relative; overflow: hidden; padding: 6px 0 12px; contain: paint; }
+.marquee::before, .marquee::after, .vrow::before, .vrow::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 2; width: 6%; pointer-events: none; }
+.marquee::before { left: 0; background: linear-gradient(90deg, #000f2e, rgba(0, 15, 46, 0)); }
+.marquee::after { right: 0; background: linear-gradient(270deg, #000f2e, rgba(0, 15, 46, 0)); }
 .marquee + .marquee { margin-top: 8px; }
-.marquee ul { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; }
+.marquee ul { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; will-change: transform; backface-visibility: hidden; }
 .marquee li { flex: none; display: grid; place-items: center; width: 148px; height: 72px; margin-right: 18px; padding: 14px 14px; border-radius: 16px; background: #fff; box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .6); }
 .marquee img { display: block; width: auto; height: auto; max-width: 100%; max-height: 38px; object-fit: contain; }
 /* balance the look: square logos a bit taller, very wide ones a bit lower */
@@ -238,9 +241,11 @@ h3 { letter-spacing: -.02em; }
 .rail::-webkit-scrollbar { display: none; }
 /* Member videos: two rows sliding on their own (opposite ways); a touch or hover pauses them */
 .vwall { margin: 24px -18px 0; }
-.vrow { overflow: hidden; padding: 4px 0 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.vrow { position: relative; overflow: hidden; padding: 4px 0 6px; contain: paint; }
+.vrow::before { left: 0; width: 5%; background: linear-gradient(90deg, var(--bg), rgba(0, 19, 58, 0)); }
+.vrow::after { right: 0; width: 5%; background: linear-gradient(270deg, var(--bg), rgba(0, 19, 58, 0)); }
 .vrow + .vrow { margin-top: 8px; }
-.vtrack { display: flex; width: max-content; }
+.vtrack { display: flex; width: max-content; will-change: transform; backface-visibility: hidden; }
 .vtrack .story { flex: none; width: 140px; margin-right: 12px; }
 .rail-btn {
   position: absolute; top: 50%; z-index: 3; width: 48px; height: 48px; margin-top: -24px; border: 0; border-radius: 50%;
@@ -475,6 +480,7 @@ h3 { letter-spacing: -.02em; }
   .js .vtrack { animation: marquee 60s linear infinite; }
   .js .vrow.right .vtrack { animation-direction: reverse; animation-duration: 66s; }
   .js .vrow:hover .vtrack, .js .vrow:active .vtrack, .js .vrow:focus-within .vtrack { animation-play-state: paused; }
+  .js .marquee.rc-still ul, .js .vrow.rc-still .vtrack { animation-play-state: paused; }
   .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s var(--soft), transform 1s var(--ease); }
   .js .reveal:nth-child(2) { transition-delay: 80ms; } .js .reveal:nth-child(3) { transition-delay: 160ms; } .js .reveal:nth-child(4) { transition-delay: 240ms; }
   .js .reveal.in { opacity: 1; transform: none; }
