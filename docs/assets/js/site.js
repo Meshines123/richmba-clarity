@@ -139,14 +139,7 @@ hvp.hidden = true; hvs.hidden = false; card.classList.add('live');
 var p = hv.play();
 if (p && p.catch) p.catch(function (err) { if (!err || err.name !== 'AbortError') tapToPlay(); });
 };
-var ig = hv.getAttribute('data-ig');
 var soundOn = function () {
-if (ig) { // owner's choice: the video opens on Instagram
-track('WatchVideo', null, null, true);
-var w = window.open(ig, '_blank', 'noopener');
-if (!w) location.href = ig;
-return;
-}
 withSound = true;
 hv.muted = false; hv.loop = false; hv.controls = true;
 try { hv.currentTime = 0; } catch (x) { /* not loaded yet */ }
@@ -157,7 +150,6 @@ track('WatchVideo', null, null, true);
 };
 hvp.addEventListener('click', soundOn);
 hvs.addEventListener('click', soundOn);
-if (ig) { hv.style.cursor = 'pointer'; hv.addEventListener('click', soundOn); }
 hv.addEventListener('ended', function () { // back to the silent preview
 withSound = false; hv.controls = false; card.classList.remove('playing');
 if (autoOk) { hvs.hidden = false; card.classList.add('live'); playMuted(); } else tapToPlay();

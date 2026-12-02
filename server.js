@@ -31,7 +31,7 @@ const zlib = require('zlib');
 const { pipeline } = require('stream');
 const crypto = require('crypto');
 
-const VERSION = '3.6.1'; // bump after any CSS/JS change so phones fetch the new files
+const VERSION = '3.6.2'; // bump after any CSS/JS change so phones fetch the new files
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || process.env.SITE_PORT) || 4360;
 const argDir = (process.argv.find((a) => a.startsWith('--data-dir=')) || '').slice(11);
@@ -452,9 +452,6 @@ function renderPage(nonce) {
     return '<div class="marquee ' + dir + '"><ul>' + items(false) + items(true) + '</ul></div>';
   };
   const logoHtml = logoRow(logos.slice(0, half), 'left') + logoRow(logos.slice(half), 'right');
-  // Owner's choice: tapping a video opens it on Instagram (its own reel, or the Rich MBA reels page)
-  const igReels = (cfg.instagram || 'https://www.instagram.com/rich.mba/').replace(/\/?$/, '/') + 'reels/';
-  const igLink = (t) => (/^https:\/\/(www\.)?instagram\.com\//.test(t.instagram || '') ? t.instagram : igReels);
   const storyCard = (t, i, copy) => {
     const title = t.name ? esc(t.name) : '<span class="stars5" aria-hidden="true">★★★★★</span>';
     const sm = smallCopy(t.thumb);
@@ -464,14 +461,14 @@ function renderPage(nonce) {
       '<span class="cap"><b>' + title + '</b>' + (t.business ? '<span>' + esc(t.business) + '</span>' : '') + (t.video ? '' : '<span class="soon">Video coming soon</span>') + '</span>';
     const hide = copy ? ' aria-hidden="true" tabindex="-1"' : '';
     return t.video
-      ? '<a class="story" href="' + esc(igLink(t)) + '" target="_blank" rel="noopener"' + (copy ? hide : ' aria-label="Watch member story ' + (i + 1) + ' on Instagram"') + '>' + inner + '</a>'
+      ? '<a class="story" href="' + esc(t.video) + '" target="_blank" rel="noopener" data-video="' + videoKind(t.video) + '"' + (copy ? hide : ' aria-label="Play member story ' + (i + 1) + '"') + '>' + inner + '</a>'
       : '<div class="story"' + hide + '>' + inner + '</div>';
   };
   const storyList = (cfg.testimonials || []).filter((t) => t && t.thumb);
-  // Instagram section: the 6 newest member reels (the last 6 in the list) in a 3 x 2 grid; tapping one opens it on Instagram
+  // Instagram section: the 6 newest member reels (the last 6 in the list) in a 3 x 2 grid; tapping one plays it here
   const igGrid = storyList.filter((t) => t.video).slice(-6).map((t, i) => {
     const sm = smallCopy(t.thumb);
-    return '<a class="igt" href="' + esc(igLink(t)) + '" target="_blank" rel="noopener" aria-label="Watch reel ' + (i + 1) + ' on Instagram">' +
+    return '<a class="igt" href="' + esc(t.video) + '" target="_blank" rel="noopener" data-video="' + videoKind(t.video) + '" aria-label="Play reel ' + (i + 1) + '">' +
       '<img src="' + esc(t.thumb) + '" srcset="' + esc((sm ? sm + ' 240w, ' : '') + t.thumb + ' 360w') + '" sizes="(max-width: 480px) 31vw, 150px" alt="" width="360" height="640" loading="lazy" decoding="async">' +
       '<svg aria-hidden="true"><use href="#i-reel"/></svg></a>';
   }).join('');
@@ -502,7 +499,7 @@ function renderPage(nonce) {
     DATE_LABEL: ev.label, DATE_DAY: ev.day, DATE_MON: ev.mon, DAY_NAME: ev.dayName, DAY_SHORT: ev.dayName.slice(0, 3), TIME_LABEL: ev.timeLabel, START_TIME: ev.startTime, END_TIME: ev.endTime,
     PRICE_OLD: cfg.priceOld || '1,499', PIXEL_ID: String(cfg.metaPixelId || '').replace(/\D/g, ''),
     CONTACT_PHONE: cfg.contactPhone || '', CONTACT_TEL: tel, CONTACT_WA: tel.replace('+', ''), INSTAGRAM: cfg.instagram || '', IG_HANDLE: igHandle,
-    HERO_VIDEO: hv.src || '', HERO_POSTER: hv.poster || '', HERO_IG: igLink(hv),
+    HERO_VIDEO: hv.src || '', HERO_POSTER: hv.poster || '',
     OG_IMAGE: (site || '') + '/og-image.jpg', OG_URL: site ? site + '/' : '', YEAR: String(istParts(Date.now()).y)
   };
   const raw = {

@@ -1,6 +1,6 @@
 # Automatic test results
 
-Run: 2026-12-02T09:44:48.468Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
+Run: 2026-12-02T09:52:41.987Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
 
 **195 passed, 0 failed, 195 total** · pass rate 100.0%
 
@@ -35,8 +35,8 @@ Run: 2026-12-02T09:44:48.468Z · Node 26.13.1 · isolated copy (temporary data, 
 | T007 | Page | Friday and start time 7:00 PM IST shown (no end time) | PASS |  |
 | T008 | Page | Hero video uses the Rich MBA film | PASS |  |
 | T009 | Page | 23 member logos, repeated once for the endless scroll | PASS |  |
-| T010 | Page | Instagram section after the offer: @rich.mba, Follow link, the 6 new reels (01, 04, 07, 11, 12, 13), each opening on Instagram | PASS |  |
-| T011 | Page | All 12 member stories, owner's pick (05) first, each opening its own Instagram reel (01 and 07: the reels page) | PASS |  |
+| T010 | Page | Instagram section after the offer: @rich.mba, Follow link, the 6 new reels (01, 04, 07, 11, 12, 13) that play on the page | PASS |  |
+| T011 | Page | All 12 member story videos, owner's pick (05) first | PASS |  |
 | T012 | Page | WhatsApp community link is NOT on the page before sign-up | PASS |  |
 | T013 | Page | Form: business field 14, team size 5, turnover 5 choices | PASS |  |
 | T014 | Page | Turnover is a required dropdown in the form | PASS |  |
@@ -46,7 +46,7 @@ Run: 2026-12-02T09:44:48.468Z · Node 26.13.1 · isolated copy (temporary data, 
 | T018 | Page | Hosts section removed | PASS |  |
 | T019 | Page | Vision 2040 numbers are at the bottom (after the FAQ) | PASS |  |
 | T020 | Page | The top section no longer shows 1,000+ / 10+ / ₹1 Lakh Cr+ as today's numbers | PASS |  |
-| T021 | Page | Hero video plays silently on phones (muted, loop, inline); a tap opens it on Instagram | PASS |  |
+| T021 | Page | Hero video can play silently on phones (muted, loop, inline) + "Tap for sound" | PASS |  |
 | T022 | Code | Every element the page script uses exists on the page | PASS |  |
 | T023 | Page | Team size shown as "1–10 people" style dropdown | PASS |  |
 | T024 | Page | Every form box has a label | PASS |  |
