@@ -223,7 +223,7 @@
   } else showDock(true);
   function dockRegistered(data) {
     if (data) {
-      dock.classList.add('done'); dockBtn.textContent = 'Join WhatsApp'; dockBtn.href = data.whatsapp || '#';
+      dock.classList.add('done'); dockBtn.textContent = 'Join the Community'; dockBtn.href = data.whatsapp || '#';
       dockBtn.removeAttribute('data-open'); dockBtn.target = '_blank'; dockBtn.rel = 'noopener';
     } else {
       dock.classList.remove('done'); dockBtn.textContent = 'Reserve Free Seat'; dockBtn.href = '#register';

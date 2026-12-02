@@ -31,7 +31,7 @@ const zlib = require('zlib');
 const { pipeline } = require('stream');
 const crypto = require('crypto');
 
-const VERSION = '3.4.1'; // bump after any CSS/JS change so phones fetch the new files
+const VERSION = '3.5.0'; // bump after any CSS/JS change so phones fetch the new files
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || process.env.SITE_PORT) || 4360;
 const argDir = (process.argv.find((a) => a.startsWith('--data-dir=')) || '').slice(11);
