@@ -328,7 +328,8 @@ if (fresh) { panel.scrollTop = 0; setTimeout(function () { focusQuiet(done); }, 
 }
 function goWhatsApp(link) {
 if (!link || !/^https:\/\/(chat\.whatsapp\.com|wa\.me)\//.test(link)) return;
-if (DESKTOP) return; // laptop/PC: the QR code and buttons are shown instead (see showDone)
+var code = /chat\.whatsapp\.com\/([\w-]+)/.exec(link);
+if (DESKTOP && code) link = 'https://web.whatsapp.com/accept?code=' + code[1];
 if (PIXEL && !window.fbq && boot) boot();
 setTimeout(function () { location.href = link; }, PIXEL ? 900 : 450);
 }

@@ -368,7 +368,10 @@
   // open the WhatsApp app). A short pause lets the Meta Pixel "Lead" go out first.
   function goWhatsApp(link) {
     if (!link || !/^https:\/\/(chat\.whatsapp\.com|wa\.me)\//.test(link)) return;
-    if (DESKTOP) return; // laptop/PC: the QR code and buttons are shown instead (see showDone)
+    // Laptop/PC: go straight into WhatsApp Web's join screen for the community (skips WhatsApp's
+    // "download the app" page). If they come back, the QR code and buttons are still on the page.
+    var code = /chat\.whatsapp\.com\/([\w-]+)/.exec(link);
+    if (DESKTOP && code) link = 'https://web.whatsapp.com/accept?code=' + code[1];
     if (PIXEL && !window.fbq && boot) boot();
     setTimeout(function () { location.href = link; }, PIXEL ? 900 : 450);
   }
