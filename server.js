@@ -31,7 +31,7 @@ const zlib = require('zlib');
 const { pipeline } = require('stream');
 const crypto = require('crypto');
 
-const VERSION = '3.7.2'; // bump after any CSS/JS change so phones fetch the new files
+const VERSION = '3.8.0'; // bump after any CSS/JS change so phones fetch the new files
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || process.env.SITE_PORT) || 4360;
 const argDir = (process.argv.find((a) => a.startsWith('--data-dir=')) || '').slice(11);
@@ -465,13 +465,18 @@ function renderPage(nonce) {
       : '<div class="story"' + hide + '>' + inner + '</div>';
   };
   const storyList = (cfg.testimonials || []).filter((t) => t && t.thumb);
-  // Instagram section: the 6 newest member reels (the last 6 in the list); tapping one opens the Rich MBA Instagram account
-  const igGrid = storyList.filter((t) => t.video).slice(-6).map((t, i) => {
-    const sm = smallCopy(t.thumb);
-    return '<a class="igt" href="' + esc(cfg.instagram || 'https://www.instagram.com/rich.mba/') + '" target="_blank" rel="noopener" aria-label="Open Rich MBA on Instagram (reel ' + (i + 1) + ')">' +
-      '<img src="' + esc(t.thumb) + '" srcset="' + esc((sm ? sm + ' 240w, ' : '') + t.thumb + ' 360w') + '" sizes="(max-width: 480px) 31vw, 150px" alt="" width="360" height="640" loading="lazy" decoding="async">' +
+  // Instagram section (laid out like an Instagram feed block): the newest reels from config.json -> instagramFeed,
+  // 6 per page (3 x 2) with arrows / swipe for the next page; tapping a reel opens the Rich MBA Instagram account
+  const igFeed = cfg.instagramFeed || {};
+  const igAccount = cfg.instagram || 'https://www.instagram.com/rich.mba/';
+  const igTiles = (igFeed.reels || []).filter((r) => r && r.img).map((r, i) => {
+    const sm = smallCopy(r.img);
+    return '<a class="igt" href="' + esc(igAccount) + '" target="_blank" rel="noopener" aria-label="Open Rich MBA on Instagram (reel ' + (i + 1) + ')">' +
+      '<img src="' + esc(r.img) + '" srcset="' + esc((sm ? sm + ' 240w, ' : '') + r.img + ' 360w') + '" sizes="(max-width: 480px) 33vw, 290px" alt="" width="360" height="640" loading="lazy" decoding="async">' +
       '<svg aria-hidden="true"><use href="#i-reel"/></svg></a>';
-  }).join('');
+  });
+  let igGrid = '';
+  for (let k = 0; k < igTiles.length; k += 6) igGrid += '<div class="ig-page">' + igTiles.slice(k, k + 6).join('') + '</div>';
   const igHandle = (/instagram\.com\/([\w.]+)/.exec(cfg.instagram || '') || [])[1] || '';
   const storyHalf = Math.ceil(storyList.length / 2);
   const storyRow = (list, start, dir) => (list.length ? '<div class="vrow ' + dir + '"><div class="vtrack">' +
@@ -498,14 +503,14 @@ function renderPage(nonce) {
     START_ISO: new Date(ev.start).toISOString(), END_ISO: new Date(ev.end).toISOString(), EVENT_KEY: ev.key,
     DATE_LABEL: ev.label, DATE_DAY: ev.day, DATE_MON: ev.mon, DAY_NAME: ev.dayName, DAY_SHORT: ev.dayName.slice(0, 3), TIME_LABEL: ev.timeLabel, START_TIME: ev.startTime, END_TIME: ev.endTime,
     PRICE_OLD: cfg.priceOld || '1,499', PIXEL_ID: String(cfg.metaPixelId || '').replace(/\D/g, ''),
-    CONTACT_PHONE: cfg.contactPhone || '', CONTACT_TEL: tel, CONTACT_WA: tel.replace('+', ''), INSTAGRAM: cfg.instagram || '', IG_HANDLE: igHandle,
+    CONTACT_PHONE: cfg.contactPhone || '', CONTACT_TEL: tel, CONTACT_WA: tel.replace('+', ''), INSTAGRAM: cfg.instagram || '', IG_HANDLE: igHandle, IG_POSTS: igFeed.posts || '', IG_FOLLOWERS: igFeed.followers || '', IG_FOLLOWING: igFeed.following || '',
     HERO_VIDEO: hv.src || '', HERO_PREVIEW: hv.preview || hv.src || '', HERO_POSTER: hv.poster || '',
     OG_IMAGE: (site || '') + '/og-image.jpg', OG_URL: site ? site + '/' : '', YEAR: String(istParts(Date.now()).y)
   };
   const raw = {
     LOGOS: logoHtml, LOGOS_HIDDEN: logoHtml ? '' : ' hidden',
     STORIES: stories, STORIES_HIDDEN: stories ? '' : ' hidden',
-    IG_GRID: igGrid, IG_HIDDEN: igGrid && igHandle ? '' : ' hidden',
+    IG_GRID: igGrid, IG_HIDDEN: igGrid && igHandle ? '' : ' hidden', IG_MORE_HIDDEN: igTiles.length > 6 ? '' : ' hidden',
     REVIEWS: reviews, REVIEWS_HIDDEN: reviews ? '' : ' hidden',
     PHOTOS: photos,
     HEADER_PILL: showCount ? '<b>' + count + '</b> registered' : 'Live on Zoom',

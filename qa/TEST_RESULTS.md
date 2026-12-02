@@ -1,6 +1,6 @@
 # Automatic test results
 
-Run: 2026-12-02T10:10:44.085Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
+Run: 2026-12-02T10:18:02.899Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
 
 **195 passed, 0 failed, 195 total** · pass rate 100.0%
 
@@ -35,7 +35,7 @@ Run: 2026-12-02T10:10:44.085Z · Node 26.13.1 · isolated copy (temporary data, 
 | T007 | Page | Friday and start time 7:00 PM IST shown (no end time) | PASS |  |
 | T008 | Page | Hero video uses the Rich MBA film (light silent preview first, full film with sound on tap) | PASS |  |
 | T009 | Page | 23 member logos, repeated once for the endless scroll | PASS |  |
-| T010 | Page | Instagram section after the offer: @rich.mba, Follow link, the 6 new reels (01, 04, 07, 11, 12, 13), each opening the Instagram account | PASS |  |
+| T010 | Page | Instagram section after the offer: @rich.mba, Follow link, stats, the 12 newest reels in pages of 6 with arrows, each opening the Instagram account | PASS |  |
 | T011 | Page | All 12 member story videos, owner's pick (05) first | PASS |  |
 | T012 | Page | WhatsApp community link is NOT on the page before sign-up | PASS |  |
 | T013 | Page | Form: business field 14, team size 5, turnover 5 choices | PASS |  |

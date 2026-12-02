@@ -6,6 +6,61 @@
   "whatsappCommunity": "https://chat.whatsapp.com/HlmrAYLHhQH99PDlmNXucP",
   "contactPhone": "+91 78128 44406",
   "instagram": "https://www.instagram.com/rich.mba/",
+  "instagramFeed": {
+    "posts": "47",
+    "followers": "276",
+    "following": "3",
+    "reels": [
+      {
+        "id": "DgZ-YajOoGQ",
+        "img": "/assets/media/instagram/DgZ-YajOoGQ.webp"
+      },
+      {
+        "id": "DgU8Pe1R6tv",
+        "img": "/assets/media/instagram/DgU8Pe1R6tv.webp"
+      },
+      {
+        "id": "DgShst8xRYP",
+        "img": "/assets/media/instagram/DgShst8xRYP.webp"
+      },
+      {
+        "id": "DgP2GIiOym9",
+        "img": "/assets/media/instagram/DgP2GIiOym9.webp"
+      },
+      {
+        "id": "DgNRPWEu0PC",
+        "img": "/assets/media/instagram/DgNRPWEu0PC.webp"
+      },
+      {
+        "id": "DgKv747x0Hm",
+        "img": "/assets/media/instagram/DgKv747x0Hm.webp"
+      },
+      {
+        "id": "DgIJYa9uba2",
+        "img": "/assets/media/instagram/DgIJYa9uba2.webp"
+      },
+      {
+        "id": "DgFmV9nxvB_",
+        "img": "/assets/media/instagram/DgFmV9nxvB_.webp"
+      },
+      {
+        "id": "DgAO9dZuL4E",
+        "img": "/assets/media/instagram/DgAO9dZuL4E.webp"
+      },
+      {
+        "id": "Df6hA2Duoep",
+        "img": "/assets/media/instagram/Df6hA2Duoep.webp"
+      },
+      {
+        "id": "Deg9oL-n3E8",
+        "img": "/assets/media/instagram/Deg9oL-n3E8.webp"
+      },
+      {
+        "id": "DeMUXO-uQf4",
+        "img": "/assets/media/instagram/DeMUXO-uQf4.webp"
+      }
+    ]
+  },
   "siteUrl": "https://businessclarity.richmba.com",
   "metaPixelId": "",
   "showCountFrom": 50,

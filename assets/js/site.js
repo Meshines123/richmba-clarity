@@ -80,6 +80,23 @@
     scrollTimer = setTimeout(function () { scrolling = false; root.classList.remove('rc-scrolling'); }, 200);
   }, { passive: true });
 
+  /* ---------- Instagram reels: arrows move one page (6 reels); phones can also swipe ---------- */
+  (function igFeed() {
+    var tr = $('igTrack'), pv = $('igPrev'), nx = $('igNext');
+    if (!tr || !pv || !nx || nx.hidden) return;
+    var sync = function () {
+      var max = tr.scrollWidth - tr.clientWidth - 4;
+      pv.hidden = tr.scrollLeft <= 4; nx.hidden = tr.scrollLeft >= max;
+    };
+    var go = function (dir) { tr.scrollBy({ left: dir * (tr.clientWidth + 2), behavior: reduce ? 'auto' : 'smooth' }); };
+    pv.addEventListener('click', function () { go(-1); });
+    nx.addEventListener('click', function () { go(1); });
+    var t = false;
+    tr.addEventListener('scroll', function () { if (t) return; t = true; requestAnimationFrame(function () { t = false; sync(); }); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+
   /* ---------- Reveal on scroll ---------- */
   var reveals = d.querySelectorAll('.reveal');
   var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; // laptop/PC: no fade-in
