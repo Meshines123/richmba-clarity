@@ -288,7 +288,7 @@
   }
   function setBusy(on) {
     busy = on; btn.disabled = on; btn.classList.toggle('busy', on);
-    btn.querySelector('.t').textContent = on ? 'Saving your seat…' : 'Join WhatsApp Community';
+    btn.querySelector('.t').textContent = on ? 'Saving your seat…' : 'Join the Community for Link';
   }
   // Ad details from the link (utm_*, Facebook click id) and the page that sent the visitor. Kept for the
   // whole visit, so a reload or a cleaned-up address does not lose them.

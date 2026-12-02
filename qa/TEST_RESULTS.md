@@ -1,6 +1,6 @@
 # Automatic test results
 
-Run: 2026-12-02T08:38:48.240Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
+Run: 2026-12-02T09:03:02.353Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
 
 **195 passed, 0 failed, 195 total** · pass rate 100.0%
 
@@ -42,7 +42,7 @@ Run: 2026-12-02T08:38:48.240Z · Node 26.13.1 · isolated copy (temporary data, 
 | T014 | Page | Turnover is a required dropdown in the form | PASS |  |
 | T015 | Page | Video labelled "Our last live event" + note that this session is on Zoom | PASS |  |
 | T016 | Page | Member videos slide in two rows that loop seamlessly (copies hidden from screen readers and the keyboard) | PASS |  |
-| T017 | Page | One step: the form button is "Join WhatsApp Community" | PASS |  |
+| T017 | Page | One step: the form button is "Join the Community for Link" | PASS |  |
 | T018 | Page | Hosts section removed | PASS |  |
 | T019 | Page | Vision 2040 numbers are at the bottom (after the FAQ) | PASS |  |
 | T020 | Page | The top section no longer shows 1,000+ / 10+ / ₹1 Lakh Cr+ as today's numbers | PASS |  |
