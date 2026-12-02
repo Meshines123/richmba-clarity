@@ -162,6 +162,8 @@
     var soundOn = function () {
       withSound = true;
       hv.muted = false; hv.loop = false; hv.controls = true;
+      var full = hv.getAttribute('data-full');
+      if (full && hv.getAttribute('src') !== full) { hv.preload = 'auto'; hv.src = full; } // the full film with sound loads only now
       try { hv.currentTime = 0; } catch (x) { /* not loaded yet */ }
       card.classList.add('playing'); card.classList.remove('live');
       hvp.hidden = true; hvs.hidden = true;
@@ -176,11 +178,16 @@
     });
     if (autoOk) {
       hvp.hidden = true; hvs.hidden = false; card.classList.add('live');
-      hv.preload = 'auto';
-      new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { if (!withSound) playMuted(); }
-        else if (!hv.paused) hv.pause();
-      }, { threshold: 0.35 }).observe(card);
+      // the short silent preview starts only after the page has finished loading, so it never slows the first view
+      var startPreview = function () {
+        hv.preload = 'auto';
+        new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { if (!withSound) playMuted(); }
+          else if (!hv.paused) hv.pause();
+        }, { threshold: 0.35 }).observe(card);
+      };
+      var later = function () { ('requestIdleCallback' in window) ? requestIdleCallback(startPreview, { timeout: 1500 }) : setTimeout(startPreview, 600); };
+      if (d.readyState === 'complete') later(); else window.addEventListener('load', later);
     }
   }
 

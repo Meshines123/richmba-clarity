@@ -11,6 +11,7 @@
   "showCountFrom": 50,
   "heroVideo": {
     "src": "/assets/media/rich-mba.mp4",
+    "preview": "/assets/media/rich-mba-preview.mp4",
     "poster": "/assets/media/photos/rich-mba-video-poster.webp"
   },
   "logos": [
