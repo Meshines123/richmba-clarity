@@ -41,6 +41,30 @@ const copyDir = (from, to) => {
     if (e.isDirectory()) copyDir(a, b); else fs.copyFileSync(a, b);
   }
 };
+// Smaller files for phones (only in docs/; the source files stay readable). Careful, simple rules:
+// nothing inside quotes is changed except in CSS, where only comments and spaces go.
+const minCss = (s) => s
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/\s*([{};,>])\s*/g, '$1')
+  .replace(/:\s+/g, ':')
+  .replace(/;}/g, '}')
+  .trim();
+const minJs = (s) => {
+  // whole-line comments and indentation only (no code is rewritten, so nothing can break)
+  const out = []; let inBlock = false;
+  for (let line of s.split(/\r?\n/)) {
+    let t = line.trim();
+    if (inBlock) { if (t.includes('*/')) { inBlock = false; t = t.slice(t.indexOf('*/') + 2).trim(); } else continue; }
+    if (t.startsWith('/*')) { const e = t.indexOf('*/'); if (e < 0) { inBlock = true; continue; } t = t.slice(e + 2).trim(); }
+    if (!t || t.startsWith('//')) continue;
+    out.push(t);
+  }
+  return out.join('\n') + '\n';
+};
+const minHtml = (s) => s
+  .replace(/<!--(?!\[)[\s\S]*?-->/g, '')
+  .split(/\r?\n/).map((l) => l.trim()).filter(Boolean).join('\n');
 const sha = (code) => "'sha256-" + crypto.createHash('sha256').update(code, 'utf8').digest('base64') + "'";
 // links inside the site get the GitHub folder in front (only when there is no custom domain)
 const rebase = (html) => (BASE ? html
@@ -74,14 +98,24 @@ const metaCsp = (html, extraConnect) => {
     const settings = { formResponse: form.formResponse, fields: form.fields, whatsapp: cfg.whatsappCommunity };
     html = html.replace(/(<script src="[^"]*site\.js[^"]*")/, '<script id="rc-cfg" type="application/json">' + JSON.stringify(settings).replace(/</g, '\\u003c') + '</script>\n$1');
     if (!/id="rc-cfg"/.test(html)) throw new Error('page script tag not found');
-    html = metaCsp(rebase(html), ' https://docs.google.com');
+    html = metaCsp(minHtml(rebase(html)), ' https://docs.google.com');
 
     fs.rmSync(OUT, { recursive: true, force: true });
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(path.join(OUT, 'index.html'), html);
-    fs.writeFileSync(path.join(OUT, 'privacy.html'), metaCsp(rebase(privacy.body)));
-    fs.writeFileSync(path.join(OUT, '404.html'), metaCsp(rebase(missing.body)));
+    fs.writeFileSync(path.join(OUT, 'privacy.html'), metaCsp(minHtml(rebase(privacy.body))));
+    fs.writeFileSync(path.join(OUT, '404.html'), metaCsp(minHtml(rebase(missing.body))));
     copyDir(path.join(SITE, 'assets'), path.join(OUT, 'assets'));
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+    for (const f of walk(path.join(OUT, 'assets'))) {
+      if (f.endsWith('.css')) fs.writeFileSync(f, minCss(fs.readFileSync(f, 'utf8')));
+      else if (f.endsWith('.js')) fs.writeFileSync(f, minJs(fs.readFileSync(f, 'utf8')));
+    }
+    // leave out files no page uses (admin styles/scripts, spare logo files, unused small photo copies)
+    const used = ['index.html', 'privacy.html', '404.html', 'assets/css/site.css', 'assets/js/site.js'].map((p) => fs.readFileSync(path.join(OUT, p), 'utf8')).join('\n');
+    let dropped = 0;
+    for (const f of walk(path.join(OUT, 'assets'))) { if (!used.includes(path.basename(f))) { fs.rmSync(f); dropped++; } }
+    if (dropped) console.log('Left out ' + dropped + ' unused files');
     for (const f of ['favicon.svg', 'og-image.jpg', 'robots.txt']) fs.copyFileSync(path.join(SITE, f), path.join(OUT, f));
     fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
     if (domain) fs.writeFileSync(path.join(OUT, 'CNAME'), domain + '\n');
