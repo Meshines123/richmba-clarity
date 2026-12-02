@@ -1,8 +1,8 @@
 # Automatic test results
 
-Run: 2026-12-02T08:32:49.197Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
+Run: 2026-12-02T08:38:48.240Z · Node 26.13.1 · isolated copy (temporary data, test password, fake Google Sheet)
 
-**190 passed, 0 failed, 190 total** · pass rate 100.0%
+**195 passed, 0 failed, 195 total** · pass rate 100.0%
 
 | Area | Passed | Failed |
 |---|---|---|
@@ -22,6 +22,7 @@ Run: 2026-12-02T08:32:49.197Z · Node 26.13.1 · isolated copy (temporary data, 
 | Tracking | 6 | 0 |
 | Privacy | 1 | 0 |
 | Backups | 2 | 0 |
+| GitHub Pages | 5 | 0 |
 
 | ID | Area | Test | Result | Detail |
 |---|---|---|---|---|
@@ -212,6 +213,11 @@ Run: 2026-12-02T08:32:49.197Z · Node 26.13.1 · isolated copy (temporary data, 
 | T185 | Privacy | Privacy notice page works and is linked under the form and in the footer | PASS |  |
 | T186 | Backups | A daily backup of all sign-ups is made (data/backups, private) | PASS |  |
 | T187 | Backups | Restore tool adds back lost sign-ups without touching the others | PASS |  |
-| T188 | Code | No third-party packages to patch (zero dependencies) | PASS |  |
-| T189 | Code | No secrets inside public files (assets) | PASS |  |
-| T190 | Code | Node.js version is a supported one (18+) | PASS |  |
+| T188 | GitHub Pages | Built page sends to the company Google Form (14 fields) and opens WhatsApp | PASS |  |
+| T189 | GitHub Pages | Security policy inside the page (exact script fingerprints, Google Form allowed, nothing else) | PASS |  |
+| T190 | GitHub Pages | All links work under /richmba-clarity/ (no root links left) | PASS |  |
+| T191 | GitHub Pages | No server-only parts left (no /api/register, no form code) | PASS |  |
+| T192 | GitHub Pages | Pictures, videos, privacy and 404 pages are in docs/ | PASS |  |
+| T193 | Code | No third-party packages to patch (zero dependencies) | PASS |  |
+| T194 | Code | No secrets inside public files (assets) | PASS |  |
+| T195 | Code | Node.js version is a supported one (18+) | PASS |  |

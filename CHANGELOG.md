@@ -2,10 +2,10 @@
 
 Nothing here has been deployed yet. Each version was tested on this PC (`node tests/run-tests.js` + browser checks).
 
-## 3.3.0 — 2 Dec 2026
-- Free hosting version for GitHub + Cloudflare Pages: `tools/build-static.js` builds the same page into `dist/` (security headers with exact script fingerprints, no per-visit code), `functions/api/register.js` + `token.js` do the sign-up (same checks, robot traps, Google Form, optional KV backup/no-duplicates/re-send). The phone fills in the next Friday's date itself. Local copy: `tools/cloudflare-local.mjs`. Tests: `tests/cloudflare-tests.mjs` (24, all passing).
-- Google Form + linked Sheet created under support@richmba.com and connected; live trials passed (Node version: 3 sign-ups, free version: 1).
-- Link previews say "Every Friday, 7:00 PM IST" instead of a date that can go out of date.
+## 3.4.0 — 2 Dec 2026
+- Owner's choice: completely free on GitHub Pages, no Cloudflare or other service. `tools/build-static.js` builds the same page into `docs/` (security policy inside the page, links under /richmba-clarity/, Google Form settings); the phone sends each sign-up straight to the company Google Form and opens WhatsApp. The phone fills in the next Friday's date itself. Cloudflare files removed.
+- Google Form + linked Sheet under support@richmba.com. Live trials passed: 3 from the Node version, 1 from the GitHub Pages version (rows "TEST Live Trial…", to delete before ads).
+- Link previews say "Every Friday, 7:00 PM IST". Tests: 195, all passing.
 
 ## 3.2.0 — 2 Dec 2026
 - Owner's choice: the Google Sheet is filled through a linked Google Form (no Apps Script, no keys, no setup links on the admin page). Each new sign-up is sent once as a form answer; the persistent queue with automatic retries, restart recovery and "Retry failed" stays. Admin Google Sheet section simplified (status, counts, Sync now, Retry failed, Open Google Sheet).

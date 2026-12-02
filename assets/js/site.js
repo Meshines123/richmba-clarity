@@ -319,6 +319,61 @@
     if (PIXEL && !window.fbq && boot) boot();
     setTimeout(function () { location.href = link; }, PIXEL ? 900 : 450);
   }
+  // ---------- GitHub Pages version: the phone sends the sign-up straight to the company Google Form ----------
+  // (one form answer = one row in the Google Sheet). The settings come from <script id="rc-cfg"> in the
+  // built page. Google does not let another website read its reply, so a sent answer is treated as saved;
+  // if the phone has no internet the customer sees "try again" and nothing is lost silently.
+  var DIRECT = null, LOADED = Date.now();
+  try { var cfgEl = $('rc-cfg'); if (cfgEl) DIRECT = JSON.parse(cfgEl.textContent); } catch (x) { DIRECT = null; }
+  var FORM_KEYS = ['id', 'registered', 'event', 'name', 'phone', 'company', 'field', 'teamSize', 'turnover', 'times', 'utm_source', 'utm_medium', 'utm_campaign', 'from_ad'];
+  function normPhone(raw) {
+    var s = String(raw || '').trim();
+    if (s.length > 20 || /[^\d\s+\-().]/.test(s)) return null;
+    var dg = s.replace(/\D/g, '');
+    if (s.charAt(0) === '+') { if (dg.indexOf('91') === 0) return /^91[6-9]\d{9}$/.test(dg) ? '+' + dg : null; return dg.length >= 8 && dg.length <= 15 ? '+' + dg : null; }
+    if (/^[6-9]\d{9}$/.test(dg)) return '+91' + dg;
+    if (/^0[6-9]\d{9}$/.test(dg)) return '+91' + dg.slice(1);
+    if (/^91[6-9]\d{9}$/.test(dg)) return '+' + dg;
+    if (/^00\d{8,15}$/.test(dg)) return '+' + dg.slice(2);
+    return null;
+  }
+  function istStamp(ms) {
+    var p = new Date(ms + 330 * 60000), h = p.getUTCHours();
+    return p.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][p.getUTCMonth()] + ' ' + p.getUTCFullYear() + ', ' +
+      (((h + 11) % 12) + 1) + ':' + ('0' + p.getUTCMinutes()).slice(-2) + (h < 12 ? ' AM' : ' PM');
+  }
+  function sendDirect(v) {
+    if (busy) return;
+    if (v.rc_extra || Date.now() - LOADED < 2500) return; // robots: hidden field filled, or faster than a person
+    var phone = normPhone(v.phone);
+    if (!phone) return showErrors({ phone: 'Please enter a valid WhatsApp number (10 digits).' });
+    var prev = load(KEY);
+    if (prev && prev.event === EVENT && prev.phone === phone && prev.whatsapp) { showDone(prev, true); return goWhatsApp(prev.whatsapp); } // already sent from this phone
+    var t = utm(), src = String(t.utm_source || '').toLowerCase(), med = String(t.utm_medium || '').toLowerCase();
+    var metaSrc = /^(fb|facebook|ig|instagram|meta|an|msg)/.test(src);
+    var paid = /(^|[^a-z])(cpc|ppc|cpm|paid|ads?|paid_social|paidsocial|sponsored)([^a-z]|$)/.test(med);
+    var id = ''; var rnd = new Uint8Array(6); (window.crypto || window.msCrypto).getRandomValues(rnd); for (var i = 0; i < 6; i++) id += ('0' + rnd[i].toString(16)).slice(-2);
+    var cut = function (s, n) { return String(s || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); };
+    var row = { id: id, registered: istStamp(Date.now()), event: EVENT, name: cut(v.name, 80), phone: phone, company: cut(v.company, 120), field: v.field, teamSize: v.teamSize, turnover: v.turnover, times: '1',
+      utm_source: cut(t.utm_source, 60), utm_medium: cut(t.utm_medium, 60), utm_campaign: cut(t.utm_campaign, 100), from_ad: (metaSrc && paid) || (t.fbclid && (!src || metaSrc)) ? 'Yes' : 'No' };
+    var body = new URLSearchParams();
+    FORM_KEYS.forEach(function (k) { var val = String(row[k]); body.append(DIRECT.fields[k], /^[=+\-@]/.test(val) && k !== 'phone' ? "'" + val : val); });
+    setBusy(true);
+    var ctrl = 'AbortController' in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(DIRECT.formResponse, { method: 'POST', mode: 'no-cors', body: body, signal: ctrl ? ctrl.signal : undefined })
+      .then(function () {
+        var data = { name: row.name.split(' ')[0], whatsapp: DIRECT.whatsapp, event: EVENT, id: id, phone: phone };
+        save(KEY, data);
+        showDone(data, true);
+        track('Lead', { content_name: '1 Day Business Clarity', currency: 'INR', value: 0 }, id);
+        goWhatsApp(data.whatsapp);
+      })
+      .catch(function (err) {
+        showAlert(err && err.name === 'AbortError' ? 'The network is slow and the request timed out. Please try again.' : 'No internet connection. Please check your data and try again.');
+      })
+      .then(function () { clearTimeout(timer); setBusy(false); });
+  }
   function submit(e) {
     if (e) e.preventDefault();
     if (busy) return;
@@ -326,6 +381,7 @@
     var v = values();
     var errs = check(v);
     if (Object.keys(errs).length) return showErrors(errs);
+    if (DIRECT) return sendDirect(v);
     var payload = Object.assign({}, v, utm());
     setBusy(true);
     var ctrl = 'AbortController' in window ? new AbortController() : null;
@@ -365,7 +421,7 @@
   }
   form.addEventListener('submit', submit);
   // free hosting version: the page has no form code built in, so get a fresh one when the page opens
-  if (form.elements.t && !form.elements.t.value) {
+  if (!DIRECT && form.elements.t && !form.elements.t.value) {
     fetch('/api/token', { credentials: 'same-origin' }).then(function (r) { return r.json(); })
       .then(function (j) { if (j && j.t && !form.elements.t.value) form.elements.t.value = j.t; }).catch(function () { /* the send asks again */ });
   }

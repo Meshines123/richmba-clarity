@@ -133,7 +133,7 @@ let cookie = '';
   await t('Page', 'Vision 2040 numbers are at the bottom (after the FAQ)', () => (/Vision <em>2040<\/em>/.test(html) && /<b>1,000\+<\/b><span>Companies<\/span>/.test(html) && /<b>10\+<\/b><span>Coaches<\/span>/.test(html) && /<b>₹1 Lakh Cr\+<\/b><span>Collective turnover<\/span>/.test(html) && html.indexOf('id="vi-h"') > html.indexOf('id="fq-h"')) || 'vision section');
   await t('Page', 'The top section no longer shows 1,000+ / 10+ / ₹1 Lakh Cr+ as today\'s numbers', () => { const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"'))); return !/1,000\+|Lakh Cr/.test(hero) || 'numbers in hero'; });
   await t('Page', 'Hero video can play silently on phones (muted, loop, inline) + "Tap for sound"', () => (/<video id="hv"[^>]*\bmuted\b[^>]*\bloop\b[^>]*\bplaysinline\b/.test(html) && /id="hvsound"[^>]*>[\s\S]{0,120}Tap for sound/.test(html)) || 'video attributes');
-  await t('Code', 'Every element the page script uses exists on the page', () => { const js = fs.readFileSync(path.join(SITE, 'assets/js/site.js'), 'utf8'); const ids = Array.from(new Set((js.match(/\$\('([\w-]+)'\)/g) || []).map((x) => x.slice(3, -2)))); const miss = ids.filter((id) => html.indexOf('id="' + id + '"') < 0); return !miss.length || 'missing: ' + miss.join(', '); });
+  await t('Code', 'Every element the page script uses exists on the page', () => { const js = fs.readFileSync(path.join(SITE, 'assets/js/site.js'), 'utf8'); const ids = Array.from(new Set((js.match(/\$\('([\w-]+)'\)/g) || []).map((x) => x.slice(3, -2)))); const miss = ids.filter((id) => id !== 'rc-cfg' && html.indexOf('id="' + id + '"') < 0); /* rc-cfg exists only in the GitHub Pages build */ return !miss.length || 'missing: ' + miss.join(', '); });
   await t('Page', 'Team size shown as "1–10 people" style dropdown', () => /<option value="1–10">1–10 people<\/option>/.test(html) || 'missing');
   await t('Page', 'Every form box has a label', () => { const ids = ['f-name', 'f-phone', 'f-company', 'f-field', 'f-team', 'f-turnover']; const miss = ids.filter((i) => !new RegExp('<label for="' + i + '"').test(html)); return !miss.length || miss.join(','); });
   await t('Page', 'Phone box opens the number keypad (type=tel)', () => /id="f-phone" name="phone" type="tel" inputmode="tel"/.test(html) || 'missing');
@@ -426,6 +426,16 @@ let cookie = '';
     return (now.length === 2 && now[0].name === 'Kept' && now[1].id === 'lost01' && now[1].sync.s === 'pending' && /Added back: 1/.test(out)) || out;
   });
 
+
+  // ---------------- GitHub Pages version (docs/) ----------------
+  require('child_process').execFileSync(process.execPath, [path.join(SITE, 'tools', 'build-static.js')], { stdio: 'ignore' });
+  const gh = fs.readFileSync(path.join(SITE, 'docs', 'index.html'), 'utf8');
+  const ghCfg = JSON.parse((gh.match(/<script id="rc-cfg" type="application\/json">([\s\S]*?)<\/script>/) || [])[1] || '{}');
+  await t('GitHub Pages', 'Built page sends to the company Google Form (14 fields) and opens WhatsApp', () => (/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(ghCfg.formResponse) && Object.keys(ghCfg.fields || {}).length === 14 && /^https:\/\/chat\.whatsapp\.com\//.test(ghCfg.whatsapp)) || JSON.stringify(ghCfg).slice(0, 120));
+  await t('GitHub Pages', 'Security policy inside the page (exact script fingerprints, Google Form allowed, nothing else)', () => { const c = (gh.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || ''; return (/'sha256-/.test(c) && !/unsafe-inline/.test(c) && /connect-src 'self' https:\/\/www\.facebook\.com https:\/\/docs\.google\.com/.test(c) && /form-action 'self'/.test(c)) || c; });
+  await t('GitHub Pages', 'All links work under /richmba-clarity/ (no root links left)', () => !/["'\s,(]\/assets\//.test(gh.replace(/\/richmba-clarity\/assets\//g, '')) && !/href="\/privacy"/.test(gh) || 'root links left');
+  await t('GitHub Pages', 'No server-only parts left (no /api/register, no form code)', () => (!/\/api\/register/.test(gh) && !/name="t"/.test(gh) && /<body data-auto="1"/.test(gh)) || 'server parts left');
+  await t('GitHub Pages', 'Pictures, videos, privacy and 404 pages are in docs/', () => ['privacy.html', '404.html', '.nojekyll', 'assets/media/rich-mba.mp4', 'assets/js/site.js'].every((f) => fs.existsSync(path.join(SITE, 'docs', f))) || 'files missing');
 
   // ---------------- Code checks ----------------
   await t('Code', 'No third-party packages to patch (zero dependencies)', () => !fs.existsSync(path.join(SITE, 'package.json')) || 'package.json present');

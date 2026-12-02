@@ -61,9 +61,9 @@ Hidden trap field, signed form code that also drops robot-speed submits (robots 
 
 If the page script does not load (very slow data, old phone), the form still works as a normal form: the seat is saved and the visitor goes straight to the WhatsApp community, the same as the one-tap flow.
 
-## Free hosting (recommended): GitHub + Cloudflare Pages
+## Free hosting (chosen): GitHub Pages + Google Form
 
-₹0 a month. The same page is built into fixed files (`node tools/build-static.js` → `dist/`) and a small Cloudflare function (`functions/api/register.js`) sends each sign-up to the Google Form. Step-by-step: `deploy/CLOUDFLARE.md`. Local check: `node tools/cloudflare-local.mjs 4370`; tests: `node tests/cloudflare-tests.mjs`.
+₹0, no other service. `node tools/build-static.js` builds the same page into `docs/`; the phone sends each sign-up straight to the company Google Form (= a row in the Google Sheet) and opens WhatsApp. Preview: `node tools/preview-docs.js 4370`. Steps and honest limits: `deploy/GITHUB-PAGES.md`.
 
 ## Going live on your own server instead (Node.js version; needs your go-ahead; nothing is deployed)
 

@@ -1,8 +1,13 @@
-// Build the free Cloudflare Pages version into dist/ (run by Cloudflare on every GitHub push, or by hand):
+// Build the free GitHub Pages version into docs/ (GitHub publishes that folder):
 //   node tools/build-static.js
 // It starts this website's own server for a moment on a temporary empty data folder, saves the finished
-// pages (so the design stays exactly the same), copies the pictures, videos and styles, and writes the
-// security headers. Sign-ups are handled by functions/api/register.js (Cloudflare Pages Functions).
+// pages (so the design stays exactly the same), copies the pictures, videos and styles, and adds:
+//   - the Google Form settings, so the phone sends each sign-up straight to the company Google Form
+//     (= a row in the Google Sheet) and then opens WhatsApp;
+//   - a strict security policy in the page itself (GitHub Pages cannot send security headers);
+//   - "data-auto", so the phone fills in the next Friday's date itself.
+// Address: with a custom domain (config.json → githubPages.customDomain) the site lives at the root;
+// otherwise at https://<user>.github.io/<repoName>/, so links get that folder in front.
 'use strict';
 const fs = require('fs');
 const os = require('os');
@@ -12,15 +17,16 @@ const crypto = require('crypto');
 const { spawn } = require('child_process');
 
 const SITE = path.resolve(__dirname, '..');
-const DIST = path.join(SITE, 'dist');
+const OUT = path.join(SITE, 'docs');
 const cfg = JSON.parse(fs.readFileSync(path.join(SITE, 'config.json'), 'utf8'));
-
-// 1. settings for the sign-up function (no secrets in here: the form secret is a Cloudflare setting)
-fs.writeFileSync(path.join(SITE, 'lib', 'site-config.mjs'),
-  '// Made by tools/build-static.js from config.json. Do not edit by hand.\nexport default ' + JSON.stringify({
-    whatsappCommunity: cfg.whatsappCommunity, eventStart: cfg.eventStart || '', durationMinutes: cfg.durationMinutes || 60,
-    googleForm: { formResponse: (cfg.googleForm || {}).formResponse || '', fields: (cfg.googleForm || {}).fields || {} }
-  }, null, 2) + ';\n');
+const gp = cfg.githubPages || {};
+const domain = String(gp.customDomain || '').trim();
+const BASE = domain ? '' : '/' + String(gp.repoName || 'richmba-clarity').replace(/^\/|\/$/g, '');
+const form = cfg.googleForm || {};
+const KEYS = ['id', 'registered', 'event', 'name', 'phone', 'company', 'field', 'teamSize', 'turnover', 'times', 'utm_source', 'utm_medium', 'utm_campaign', 'from_ad'];
+if (!/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(form.formResponse || '') || !KEYS.every((k) => /^entry\.\d+$/.test((form.fields || {})[k] || ''))) {
+  console.error('Build stopped: config.json → googleForm needs the formResponse link and all 14 entry ids.'); process.exit(1);
+}
 
 const get = (port, p) => new Promise((resolve, reject) => {
   http.get({ host: '127.0.0.1', port, path: p, headers: { Host: 'localhost' } }, (res) => {
@@ -36,6 +42,19 @@ const copyDir = (from, to) => {
   }
 };
 const sha = (code) => "'sha256-" + crypto.createHash('sha256').update(code, 'utf8').digest('base64') + "'";
+// links inside the site get the GitHub folder in front (only when there is no custom domain)
+const rebase = (html) => (BASE ? html
+  .replace(/(["'\s,(])\/assets\//g, '$1' + BASE + '/assets/')
+  .replace(/(href|src|content)="\/(favicon\.svg|og-image\.jpg|privacy)"/g, '$1="' + BASE + '/$2"')
+  .replace(/href="\/(#[^"]*)?"/g, 'href="' + BASE + '/$1"')
+  .replace(/href="\/(#register)"/g, 'href="' + BASE + '/$1"') : html);
+const metaCsp = (html, extraConnect) => {
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => sha(m[1]));
+  const csp = ["default-src 'self'", "script-src 'self' " + inline.join(' ') + ' https://connect.facebook.net', "style-src 'self'", "img-src 'self' data: https://www.facebook.com",
+    "font-src 'self'", "media-src 'self'", "connect-src 'self' https://www.facebook.com" + (extraConnect || ''), "frame-src https://www.youtube-nocookie.com https://drive.google.com",
+    "base-uri 'self'", "form-action 'self'", "object-src 'none'"].join('; ');
+  return html.replace('<head>', '<head>\n<meta http-equiv="Content-Security-Policy" content="' + csp + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">');
+};
 
 (async () => {
   const port = await freePort();
@@ -46,34 +65,28 @@ const sha = (code) => "'sha256-" + crypto.createHash('sha256').update(code, 'utf
     const home = await get(port, '/'); const privacy = await get(port, '/privacy'); const missing = await get(port, '/this-page-does-not-exist');
     if (home.status !== 200 || privacy.status !== 200) throw new Error('could not render the pages');
 
-    // 2. the page: no per-visit code (form code comes from /api/token), the phone fills the Friday date
     let html = home.body
       .replace(/ nonce="[^"]*"/g, '')
-      .replace(/(<input type="hidden" name="t" value=")[^"]*(")/, '$1$2');
+      .replace(/\s*<input type="hidden" name="t" value="[^"]*">/, '')
+      .replace('<form id="reg" method="post" action="/api/register" novalidate>', '<form id="reg" action="#" novalidate>');
+    if (!/<form id="reg" action="#"/.test(html)) throw new Error('form tag not found');
     if (!cfg.eventStart) html = html.replace('<body ', '<body data-auto="1" ');
-    const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => sha(m[1]));
-    let pageCsp = String(home.headers['content-security-policy'] || '').replace(/'nonce-[^']*'/g, inline.join(' '));
-    if (!/script-src/.test(pageCsp)) throw new Error('no security policy on the page');
+    const settings = { formResponse: form.formResponse, fields: form.fields, whatsapp: cfg.whatsappCommunity };
+    html = html.replace(/(<script src="[^"]*site\.js[^"]*")/, '<script id="rc-cfg" type="application/json">' + JSON.stringify(settings).replace(/</g, '\\u003c') + '</script>\n$1');
+    if (!/id="rc-cfg"/.test(html)) throw new Error('page script tag not found');
+    html = metaCsp(rebase(html), ' https://docs.google.com');
 
-    fs.rmSync(DIST, { recursive: true, force: true });
-    fs.mkdirSync(DIST, { recursive: true });
-    fs.writeFileSync(path.join(DIST, 'index.html'), html);
-    fs.writeFileSync(path.join(DIST, 'privacy.html'), privacy.body);
-    fs.writeFileSync(path.join(DIST, '404.html'), missing.body);
-    copyDir(path.join(SITE, 'assets'), path.join(DIST, 'assets'));
-    for (const f of ['favicon.svg', 'og-image.jpg', 'robots.txt']) fs.copyFileSync(path.join(SITE, f), path.join(DIST, f));
-
-    // 3. security headers (same as the server sends) + long caching for pictures, videos, styles
-    const keep = ['x-content-type-options', 'referrer-policy', 'permissions-policy', 'x-frame-options', 'cross-origin-opener-policy', 'cross-origin-resource-policy'];
-    const base = keep.filter((h) => home.headers[h]).map((h) => '  ' + h + ': ' + home.headers[h]);
-    // one policy for every page (Cloudflare would send two if rules overlapped, and browsers then apply both)
-    fs.writeFileSync(path.join(DIST, '_headers'), [
-      '/*', ...base, '  Strict-Transport-Security: max-age=15552000', '  Content-Security-Policy: ' + pageCsp, '',
-      '/assets/*', '  Cache-Control: public, max-age=31536000, immutable', ''
-    ].join('\n'));
-    fs.writeFileSync(path.join(DIST, '_redirects'), '/admin /privacy 302\n');
+    fs.rmSync(OUT, { recursive: true, force: true });
+    fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'index.html'), html);
+    fs.writeFileSync(path.join(OUT, 'privacy.html'), metaCsp(rebase(privacy.body)));
+    fs.writeFileSync(path.join(OUT, '404.html'), metaCsp(rebase(missing.body)));
+    copyDir(path.join(SITE, 'assets'), path.join(OUT, 'assets'));
+    for (const f of ['favicon.svg', 'og-image.jpg', 'robots.txt']) fs.copyFileSync(path.join(SITE, f), path.join(OUT, f));
+    fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+    if (domain) fs.writeFileSync(path.join(OUT, 'CNAME'), domain + '\n');
     const size = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);
-    console.log('Built dist/ (' + Math.round(size(DIST) / 1048576) + ' MB): index.html, privacy.html, 404.html, assets, _headers. Sign-ups: functions/api/register.js');
+    console.log('Built docs/ (' + Math.round(size(OUT) / 1048576) + ' MB) for ' + (domain ? 'https://' + domain + '/' : 'https://<github-user>.github.io' + BASE + '/'));
   } finally {
     child.kill();
     try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) { /* ignore */ }
