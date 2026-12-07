@@ -635,10 +635,10 @@ function joinPage() {
   const cfg = config();
   const link = /^https:\/\/(chat\.whatsapp\.com|wa\.me)\//.test(String(cfg.whatsappCommunity || '')) ? cfg.whatsappCommunity : '/';
   return '<!doctype html><html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
-    '<title>Join the WhatsApp group · Rich MBA Business Clarity</title><link rel="stylesheet" href="/assets/css/site.css?v=' + VERSION + '"></head>' +
+    '<title>Join the Rich MBA WhatsApp group</title><link rel="stylesheet" href="/assets/css/site.css?v=' + VERSION + '"></head>' +
     '<body class="legal join"><main><div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-    '<h1>நன்றி! உங்க seat confirm ஆயிடுச்சு</h1>' +
-    '<p>1 Day Business Clarity · Friday, 7:00 PM IST · Live on Zoom. Zoom link-ஐயும் session videos-ஐயும் நம்ம WhatsApp group-ல தான் share பண்ணுவோம்.</p>' +
+    '<h1>நன்றி! கடைசி step: WhatsApp group-ல join பண்ணுங்க</h1>' +
+    '<p>இது Rich MBA – Tamil Nadu Business Owners WhatsApp group. Business growth &amp; scaling-க்கு practical guidance, FREE live events, Zoom sessions எல்லாமே இந்த group-ல தான் share பண்ணுவோம். கீழே உள்ள button-ஐ click பண்ணுங்க 👇</p>' +
     '<a class="wa" href="' + esc(link) + '" rel="noopener">Join WhatsApp Group</a>' +
     '<div class="wa-pc"><img src="/assets/img/wa-qr.svg" width="184" height="184" alt="QR code to join the Rich MBA WhatsApp group"><p>On a laptop? Scan this with your phone.</p></div>' +
     '<p><a href="/">← Business Clarity event page</a></p></main></body></html>';
